@@ -12,11 +12,36 @@ echo "Starting Phoenix deployment build..."
 echo "Building frontend..."
 cd app
 
-# Install pnpm locally and use it via npx
-echo "Installing pnpm and dependencies..."
-npm install pnpm@9.15.5 --no-save
-npx --yes pnpm@9.15.5 install --frozen-lockfile
-npx --yes pnpm@9.15.5 run build
+# Install pnpm using standalone installer (no root needed)
+echo "Installing pnpm..."
+if ! command -v pnpm &> /dev/null; then
+    # Download and install pnpm standalone (no root required)
+    curl -fsSL https://get.pnpm.io/install.sh | sh -
+    # Add pnpm to PATH for current session
+    export PNPM_HOME="$HOME/.local/share/pnpm"
+    export PATH="$PNPM_HOME:$PATH"
+else
+    echo "pnpm already available"
+fi
+
+# Verify pnpm is available
+if ! command -v pnpm &> /dev/null; then
+    # Fallback: try to use pnpm from home directory
+    export PNPM_HOME="$HOME/.local/share/pnpm"
+    export PATH="$PNPM_HOME:$PATH"
+    
+    # If still not found, use the pnpm binary directly
+    if [ -f "$PNPM_HOME/pnpm" ]; then
+        alias pnpm="$PNPM_HOME/pnpm"
+    fi
+fi
+
+# Install dependencies and build using pnpm
+echo "Installing frontend dependencies with pnpm..."
+pnpm install --frozen-lockfile
+
+echo "Building frontend..."
+pnpm run build
 
 cd ..
 
