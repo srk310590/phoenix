@@ -54,13 +54,27 @@ cd ..
 
 # Install Python dependencies
 echo "Installing Python dependencies..."
-pip install --upgrade pip
-pip install -e ".[container]"
+
+# Find Python executable (try python3 first, then python)
+if command -v python3 &> /dev/null; then
+    PYTHON_CMD="python3"
+elif command -v python &> /dev/null; then
+    PYTHON_CMD="python"
+else
+    echo "Error: Python not found"
+    exit 1
+fi
+
+echo "Using Python: $($PYTHON_CMD --version)"
+
+# Use python -m pip instead of pip directly
+$PYTHON_CMD -m pip install --upgrade pip
+$PYTHON_CMD -m pip install -e ".[container]"
 
 # Create symlinks for local packages (if needed)
 echo "Setting up symlinks..."
 if [ -f "tox.ini" ]; then
-    pip install tox || true
+    $PYTHON_CMD -m pip install tox || true
     tox run -e add_symlinks || echo "Symlinks setup skipped"
 fi
 
