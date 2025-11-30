@@ -67,14 +67,32 @@ fi
 
 echo "Using Python: $($PYTHON_CMD --version)"
 
-# Use python -m pip instead of pip directly
-$PYTHON_CMD -m pip install --upgrade pip
-$PYTHON_CMD -m pip install -e ".[container]"
+# Install pip if not available
+if ! $PYTHON_CMD -m pip --version &> /dev/null 2>&1; then
+    echo "pip not found, installing pip..."
+    # Try using ensurepip (built-in module)
+    $PYTHON_CMD -m ensurepip --upgrade --user || {
+        echo "ensurepip failed, trying get-pip.py..."
+        # Download and install pip using get-pip.py
+        curl -fsSL https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py
+        $PYTHON_CMD /tmp/get-pip.py --user
+        # Add user site-packages to PATH if needed
+        export PATH="$HOME/.local/bin:$PATH"
+    }
+fi
+
+# Upgrade pip
+echo "Upgrading pip..."
+$PYTHON_CMD -m pip install --upgrade pip --user || $PYTHON_CMD -m pip install --upgrade pip
+
+# Install Phoenix with dependencies
+echo "Installing Phoenix..."
+$PYTHON_CMD -m pip install -e ".[container]" --user || $PYTHON_CMD -m pip install -e ".[container]"
 
 # Create symlinks for local packages (if needed)
 echo "Setting up symlinks..."
 if [ -f "tox.ini" ]; then
-    $PYTHON_CMD -m pip install tox || true
+    $PYTHON_CMD -m pip install tox --user || $PYTHON_CMD -m pip install tox || true
     tox run -e add_symlinks || echo "Symlinks setup skipped"
 fi
 
