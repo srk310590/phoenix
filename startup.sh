@@ -2,10 +2,14 @@
 
 set -e
 
-# Set port
+# Azure Web App provides PORT environment variable
+# Phoenix uses PHOENIX_PORT, so we map it
 export PHOENIX_PORT=${PORT:-6006}
 
-# Set working directory
+# Set host (Phoenix defaults to 0.0.0.0, but we'll set it explicitly)
+export PHOENIX_HOST=0.0.0.0
+
+# Set working directory for SQLite persistence
 export PHOENIX_WORKING_DIR=/home/site/wwwroot/data
 mkdir -p "$PHOENIX_WORKING_DIR"
 
@@ -23,6 +27,6 @@ if [ -f "tox.ini" ]; then
     tox run -e add_symlinks || echo "Symlinks skipped"
 fi
 
-# Start Phoenix
-echo "Starting Phoenix on port $PHOENIX_PORT"
-exec python3 -m phoenix.server.main serve --host 0.0.0.0 --port $PHOENIX_PORT
+# Start Phoenix (no command-line arguments needed - uses environment variables)
+echo "Starting Phoenix on $PHOENIX_HOST:$PHOENIX_PORT"
+exec python3 -m phoenix.server.main serve
