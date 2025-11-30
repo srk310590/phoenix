@@ -6,42 +6,49 @@ set -e
 # Enable build during deployment
 export SCM_DO_BUILD_DURING_DEPLOYMENT=true
 
+# Set shell for pnpm installer
+export SHELL=/bin/bash
+
 echo "Starting Phoenix deployment build..."
 
 # Install Node.js dependencies and build frontend
 echo "Building frontend..."
 cd app
 
-# Install pnpm using standalone installer (no root needed)
-echo "Installing pnpm..."
-if ! command -v pnpm &> /dev/null; then
-    # Download and install pnpm standalone (no root required)
-    curl -fsSL https://get.pnpm.io/install.sh | sh -
-    # Add pnpm to PATH for current session
-    export PNPM_HOME="$HOME/.local/share/pnpm"
-    export PATH="$PNPM_HOME:$PATH"
-else
-    echo "pnpm already available"
+# Download pnpm binary directly (no installer script needed)
+echo "Setting up pnpm..."
+PNPM_VERSION="9.15.5"
+PNPM_DIR="$HOME/.local/share/pnpm"
+PNPM_BIN="$PNPM_DIR/pnpm"
+
+# Create directory if it doesn't exist
+mkdir -p "$PNPM_DIR"
+
+# Download pnpm standalone binary if not exists
+if [ ! -f "$PNPM_BIN" ]; then
+    echo "Downloading pnpm binary..."
+    # Download the Linux x64 binary
+    curl -fsSL "https://github.com/pnpm/pnpm/releases/download/v${PNPM_VERSION}/pnpm-linux-x64" -o "$PNPM_BIN"
+    chmod +x "$PNPM_BIN"
+    echo "pnpm downloaded successfully"
 fi
 
-# Verify pnpm is available
-if ! command -v pnpm &> /dev/null; then
-    # Fallback: try to use pnpm from home directory
-    export PNPM_HOME="$HOME/.local/share/pnpm"
-    export PATH="$PNPM_HOME:$PATH"
-    
-    # If still not found, use the pnpm binary directly
-    if [ -f "$PNPM_HOME/pnpm" ]; then
-        alias pnpm="$PNPM_HOME/pnpm"
-    fi
-fi
+# Add pnpm to PATH
+export PATH="$PNPM_DIR:$PATH"
 
-# Install dependencies and build using pnpm
+# Verify pnpm works
+echo "Verifying pnpm installation..."
+"$PNPM_BIN" --version || {
+    echo "Error: pnpm binary not working"
+    exit 1
+}
+
+# Install dependencies and build
 echo "Installing frontend dependencies with pnpm..."
-pnpm install --frozen-lockfile
+"$PNPM_BIN" install --frozen-lockfile
 
 echo "Building frontend..."
-pnpm run build
+"$PNPM_BIN" run build
 
 cd ..
 
