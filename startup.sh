@@ -13,11 +13,8 @@ fi
 # This ensures data persists across deployments
 export PHOENIX_WORKING_DIR=/home/site/wwwroot/data
 
-# Activate virtual environment
-VENV_DIR="/home/site/wwwroot/venv"
-if [ -f "$VENV_DIR/bin/activate" ]; then
-    source "$VENV_DIR/bin/activate"
-fi
+# Add user local bin to PATH (in case packages were installed with --user)
+export PATH="$HOME/.local/bin:$PATH"
 
-# Start Phoenix server using virtual environment's Python
-python -m phoenix.server.main serve
+# Start Phoenix server
+python3 -m phoenix.server.main serve

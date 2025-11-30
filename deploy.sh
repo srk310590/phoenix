@@ -52,7 +52,7 @@ echo "Building frontend..."
 
 cd ..
 
-# Install Python dependencies in virtual environment
+# Install Python dependencies
 echo "Installing Python dependencies..."
 
 # Find Python executable
@@ -67,35 +67,27 @@ fi
 
 echo "Using Python: $($PYTHON_CMD --version)"
 
-# Create virtual environment
-VENV_DIR="/home/site/wwwroot/venv"
-echo "Creating virtual environment at $VENV_DIR..."
-$PYTHON_CMD -m venv "$VENV_DIR" || {
-    echo "venv module not available, trying virtualenv..."
-    # Try installing virtualenv first (might work with --break-system-packages)
-    $PYTHON_CMD -m pip install --user virtualenv --break-system-packages || {
-        echo "Failed to create virtual environment"
-        exit 1
-    }
-    $PYTHON_CMD -m virtualenv "$VENV_DIR"
-}
+# Install pip first using get-pip.py with --break-system-packages
+if ! $PYTHON_CMD -m pip --version &> /dev/null 2>&1; then
+    echo "pip not found, installing pip..."
+    curl -fsSL https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py
+    $PYTHON_CMD /tmp/get-pip.py --break-system-packages
+    # Add user bin to PATH
+    export PATH="$HOME/.local/bin:$PATH"
+fi
 
-# Activate virtual environment
-echo "Activating virtual environment..."
-source "$VENV_DIR/bin/activate"
-
-# Upgrade pip in virtual environment
+# Upgrade pip
 echo "Upgrading pip..."
-pip install --upgrade pip
+$PYTHON_CMD -m pip install --upgrade pip --break-system-packages
 
-# Install Phoenix with dependencies
+# Install Phoenix with dependencies using --break-system-packages
 echo "Installing Phoenix..."
-pip install -e ".[container]"
+$PYTHON_CMD -m pip install -e ".[container]" --break-system-packages
 
 # Create symlinks for local packages (if needed)
 echo "Setting up symlinks..."
 if [ -f "tox.ini" ]; then
-    pip install tox || true
+    $PYTHON_CMD -m pip install tox --break-system-packages || true
     tox run -e add_symlinks || echo "Symlinks setup skipped"
 fi
 
