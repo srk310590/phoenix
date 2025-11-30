@@ -12,10 +12,19 @@ echo "Starting Phoenix deployment build..."
 echo "Building frontend..."
 cd app
 
-# Install pnpm if not available
+# Install pnpm using corepack (comes with Node.js, no root needed)
 if ! command -v pnpm &> /dev/null; then
-    echo "Installing pnpm..."
-    npm install -g pnpm@9.15.5
+    echo "Setting up pnpm using corepack..."
+    # Enable corepack (comes with Node.js 16.9+)
+    corepack enable || true
+    # Install pnpm via corepack
+    corepack prepare pnpm@9.15.5 --activate || {
+        echo "Corepack not available, installing pnpm locally..."
+        # Fallback: install pnpm locally (no -g flag)
+        npm install pnpm@9.15.5
+        # Add local node_modules/.bin to PATH
+        export PATH="$PWD/node_modules/.bin:$PATH"
+    }
 fi
 
 # Install dependencies and build
