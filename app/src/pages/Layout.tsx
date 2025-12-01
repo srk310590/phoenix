@@ -76,34 +76,34 @@ function SideNav() {
       <Brand />
       <Flex direction="column" flex="1 1 auto">
         <ul css={sideLinksCSS}>
-          <li key="section-a">
+          <li key="home">
             <NavLink
-              to="/section-a"
-              text="Section A"
+              to="/home"
+              text="Home"
               leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="section-b">
+          <li key="catalog">
             <NavLink
-              to="/section-b"
-              text="Section B"
+              to="/catalog"
+              text="Catalog"
               leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="section-c">
+          <li key="agentgroups">
             <NavLink
-              to="/section-c"
-              text="Section C"
+              to="/agentgroups"
+              text="Agent Groups"
               leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="section-d">
+          <li key="toolsandmcps">
             <NavLink
-              to="/section-d"
-              text="Section D"
+              to="/toolsandmcps"
+              text="Tools and MCPs"
               leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
