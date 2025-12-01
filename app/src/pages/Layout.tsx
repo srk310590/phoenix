@@ -1,25 +1,18 @@
-import { Suspense, useCallback, useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { Outlet } from "react-router";
 import { css } from "@emotion/react";
 
 import { Flex, Icon, Icons, Loading } from "@phoenix/components";
 import {
   Brand,
-  DocsLink,
-  GitHubLink,
-  ManagementLink,
   NavBreadcrumb,
-  NavButton,
   NavLink,
   NavTitle,
   SideNavbar,
   SideNavToggleButton,
-  ThemeSelector,
   TopNavbar,
 } from "@phoenix/components/nav";
-import { useFunctionality } from "@phoenix/contexts/FunctionalityContext";
 import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import { prependBasename } from "@phoenix/utils/routingUtils";
 
 const layoutCSS = css`
   display: flex;
@@ -46,15 +39,6 @@ const contentCSS = css`
   border-radius: var(--ac-global-rounding-medium) 0 0 0;
   /* Fill the background of the content */
   box-shadow: 0 0 10px 10px var(--ac-global-color-grey-100);
-`;
-
-const bottomLinksCSS = css`
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  list-style: none;
-  gap: var(--ac-global-dimension-size-50);
-  padding-inline-start: 0;
 `;
 
 const sideLinksCSS = css`
@@ -90,14 +74,10 @@ function SideNav() {
   const hasInferences = useMemo(() => {
     return window.Config.hasInferences;
   }, []);
-  const { authenticationEnabled } = useFunctionality();
-  const onLogout = useCallback(() => {
-    window.location.replace(prependBasename("/auth/logout"));
-  }, []);
   return (
     <SideNavbar isExpanded={isSideNavExpanded}>
       <Brand />
-      <Flex direction="column" justifyContent="space-between" flex="1 1 auto">
+      <Flex direction="column" flex="1 1 auto">
         <ul css={sideLinksCSS}>
           {hasInferences && (
             <li key="model">
@@ -149,55 +129,6 @@ function SideNav() {
               isExpanded={isSideNavExpanded}
             />
           </li>
-        </ul>
-        <ul css={bottomLinksCSS}>
-          {/* <li key="github">
-            <GitHubLink isExpanded={isSideNavExpanded} />
-          </li>
-          <li key="settings">
-            <NavLink
-              to="/settings/general"
-              text="Settings"
-              leadingVisual={<Icon svg={<Icons.SettingsOutline />} />}
-              isExpanded={isSideNavExpanded}
-            />
-          </li>
-          <li key="docs">
-            <DocsLink isExpanded={isSideNavExpanded} />
-          </li>
-          <li key="support">
-            <NavLink
-              to="/support"
-              text="Support"
-              leadingVisual={<Icon svg={<Icons.LifeBuoy />} />}
-              isExpanded={isSideNavExpanded}
-            />
-          </li>
-          <li key="theme-toggle">
-            <ThemeSelector isExpanded={isSideNavExpanded} />
-          </li>
-          <li key="profile">
-            <NavLink
-              to="/profile"
-              text="Profile"
-              leadingVisual={<Icon svg={<Icons.PersonOutline />} />}
-              isExpanded={isSideNavExpanded}
-            />
-          </li>
-          {authenticationEnabled && (
-            <>
-              <Suspense>
-                <ManagementLink isExpanded={isSideNavExpanded} />
-              </Suspense>
-              <li key="logout">
-                <NavButton
-                  text="Log Out"
-                  leadingVisual={<Icon svg={<Icons.LogOut />} />}
-                  onClick={onLogout}
-                />
-              </li>
-            </>
-          )} */}
         </ul>
       </Flex>
     </SideNavbar>
