@@ -71,61 +71,48 @@ function SideNav() {
   const isSideNavExpanded = usePreferencesContext(
     (state) => state.isSideNavExpanded
   );
-  const hasInferences = useMemo(() => {
-    return window.Config.hasInferences;
-  }, []);
   return (
     <SideNavbar isExpanded={isSideNavExpanded}>
       <Brand />
       <Flex direction="column" flex="1 1 auto">
         <ul css={sideLinksCSS}>
-          {hasInferences && (
-            <li key="model">
-              <NavLink
-                to="/model"
-                text="Model"
-                leadingVisual={<Icon svg={<Icons.CubeOutline />} />}
-                isExpanded={isSideNavExpanded}
-              />
-            </li>
-          )}
-          <li>
+          <li key="section-a">
             <NavLink
-              to="/projects"
-              text="Projects"
+              to="/section-a"
+              text="Section A"
               leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="datasets">
+          <li key="section-b">
             <NavLink
-              to="/datasets"
-              text="Datasets & Experiments"
-              leadingVisual={<Icon svg={<Icons.DatabaseOutline />} />}
+              to="/section-b"
+              text="Section B"
+              leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="playground">
+          <li key="section-c">
             <NavLink
-              to="/playground"
-              text="Playground"
-              leadingVisual={<Icon svg={<Icons.PlayCircleOutline />} />}
+              to="/section-c"
+              text="Section C"
+              leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="prompts">
+          <li key="section-d">
             <NavLink
-              to="/prompts"
-              text="Prompts"
-              leadingVisual={<Icon svg={<Icons.MessageSquareOutline />} />}
+              to="/section-d"
+              text="Section D"
+              leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
-          <li key="apis">
+          <li key="projects">
             <NavLink
-              to="/apis"
-              text="APIs"
-              leadingVisual={<Icon svg={<Icons.Code />} />}
+              to="/projects"
+              text="Projects"
+              leadingVisual={<Icon svg={<Icons.GridOutline />} />}
               isExpanded={isSideNavExpanded}
             />
           </li>
