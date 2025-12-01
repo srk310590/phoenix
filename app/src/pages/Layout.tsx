@@ -151,7 +151,7 @@ function SideNav() {
           </li>
         </ul>
         <ul css={bottomLinksCSS}>
-          <li key="github">
+          {/* <li key="github">
             <GitHubLink isExpanded={isSideNavExpanded} />
           </li>
           <li key="settings">
@@ -197,7 +197,7 @@ function SideNav() {
                 />
               </li>
             </>
-          )}
+          )} */}
         </ul>
       </Flex>
     </SideNavbar>
