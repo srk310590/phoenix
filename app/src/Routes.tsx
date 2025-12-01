@@ -95,6 +95,7 @@ import {
   SpanPlaygroundPageLoaderData,
   SupportPage,
   TracePage,
+  UnderConstructionPage,
 } from "./pages";
 
 const router = createBrowserRouter(
@@ -128,6 +129,26 @@ const router = createBrowserRouter(
             element={<ProfilePage />}
           />
           <Route index loader={homeLoader} />
+          <Route
+            path="/home"
+            handle={{ crumb: () => "Home" }}
+            element={<UnderConstructionPage />}
+          />
+          <Route
+            path="/catalog"
+            handle={{ crumb: () => "Catalog" }}
+            element={<UnderConstructionPage />}
+          />
+          <Route
+            path="/agentgroups"
+            handle={{ crumb: () => "Agent Groups" }}
+            element={<UnderConstructionPage />}
+          />
+          <Route
+            path="/toolsandmcps"
+            handle={{ crumb: () => "Tools and MCPs" }}
+            element={<UnderConstructionPage />}
+          />
           <Route
             path="/model"
             handle={{ crumb: () => "model" }}
